@@ -11,26 +11,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar proyecto
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Instalar Java 17
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Preparar proyecto
+      - name: Prepare project
         run: |
           unzip -o JARVIS_Android_V1.zip -d jarvis
 
-      - name: Instalar Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
 
-      - name: Compilar APK
+      - name: Build APK
         run: gradle -p jarvis assembleDebug
 
-      - name: Guardar APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: JARVIS-APK
